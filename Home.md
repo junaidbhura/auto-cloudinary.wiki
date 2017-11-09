@@ -19,10 +19,10 @@ Cloudinary gives you two options to upload files to it's servers:
 
 _TL;DR: Too complicated and in the way_ 👎
 
-Cloudinary gives you an API, using which, you can manually upload the images to Cloudinary. So you'd need an API key, etc. The [official plugin](https://wordpress.org/plugins/cloudinary-image-management-and-manipulation-in-the-cloud-cdn/) uses this method. When you upload an image to the media library, it in turn, uploads it to Cloudinary. This could be a problem if you have thousands of existing images, and might not be flexible enough to support custom architecture.
+Cloudinary gives you an API, using which, you can manually upload the images to Cloudinary. So you'd need an **API key**, etc. The [official plugin](https://wordpress.org/plugins/cloudinary-image-management-and-manipulation-in-the-cloud-cdn/) uses this method. When you upload an image to the media library, it in turn, uploads it to Cloudinary. This could be a problem if you have thousands of existing images, and might not be flexible enough to support custom architecture.
 
 ### Fetch API
 
 _TL;DR: Magical_ 👍
 
-This plugin uses the super easy **Auto-Upload** feature in the **Fetch API**. Just we just tell Cloudinary where to find the files on our server (or on S3 or anywhere on the Internet), and it **automatically downloads** it from there and saves it on to it's servers like a CDN would!
+This plugin uses the super easy **Auto-Upload** feature in the **Fetch API**. We just tell Cloudinary where to find the files on our server (or on S3 or anywhere on the Internet), and it **automatically downloads** it from there and saves it on to it's servers like a CDN would!
