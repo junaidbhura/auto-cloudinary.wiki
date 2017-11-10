@@ -63,3 +63,34 @@ prefix
 page
 video_sampling
 ```
+
+**Example**
+
+```php
+<?php
+$url = cloudinary_url( 123, array(
+	'transform' => array(
+		'width'   => 300,
+		'height'  => 200,
+		'crop'    => 'fill',
+		'quality' => '80',
+		'gravity' => 'face',
+	),
+	'file_name' => 'dynamic-file-name',
+) );
+?>
+
+<img src="<?php echo esc_url( $url ); ?>" width="300" height="200" alt="">
+```
+
+If the original URL was:
+
+```
+https://www.yourwebsite.com/wp-content/uploads/2017/12/your-image.jpg
+```
+
+`$url` will now have the value:
+
+```
+https://res.cloudinary.com/cloud-name/images/w_300,h_200,c_fill,q_80,g_face/auto-mapping-folder/2017/12/your-image/dynamic-file-name.jpg
+```
