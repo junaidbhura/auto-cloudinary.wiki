@@ -1,6 +1,6 @@
 #### `cloudinary_url( $identifier, $args )`
 
-Generates a Cloudinary auto-upload URL for an image.
+Generates a Cloudinary auto-upload URL for an image. Please read the [Best Practices](https://github.com/junaidbhura/auto-cloudinary/wiki/Best-Practices) page before using this.
 
 **Parameters**
 
@@ -17,7 +17,7 @@ array(
 		'crop'    => 'fill',
 		'gravity' => 'face',
 	),
-	'file_name' => 'dynamic-file-name', // Optional. If you want to use a dynamic file name. Don't use the file extension!
+	'file_name' => 'dynamic-file-name', // Optional. If you want to use a dynamic file name for SEO. Don't use the file extension!
 );
 ```
 
