@@ -83,7 +83,10 @@ Filter the Content Images option.
 
 ```php
 add_filter( 'cloudinary_content_images', function( $content_images ) {
-	return false;
+	if ( is_page_template( 'home-page.php' ) ) {
+		return false;
+	}
+	return $content_images;
 } );
 ```
 
