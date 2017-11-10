@@ -125,7 +125,7 @@ The content needs to have been entered from the TinyMCE editor in the admin. Thi
 
 #### `cloudinary_ignore_start()`
 
-Use this function if you want Cloudinary to ignore the automatic URL replacement for the following functions following this line. This is typically followed by a `cloudinary_ignore_end()` at some point.
+Use this function if you want Cloudinary to ignore the automatic URL replacement following this line. This is typically followed by a `cloudinary_ignore_end()` at some point.
 
 &nbsp;
 
