@@ -1,1 +1,38 @@
-# Best Practices
+## Keep your image code abstract
+
+If you decide to stop using Cloudinary or this plugin at some point because you want to use some other image service or plugin, or maybe your own code to best suit your website, you don't want to be stuck with a bunch of `cloudinary_url()`s in your theme.
+
+If you're working on a **development environment**, you might run into some issues while using this plugin.
+
+So instead of using `cloudinary_url()` directly, you might want to use something like this in your theme:
+
+```php
+/**
+ * Get an HTML image tag.
+ * 
+ * @param  int   $id
+ * @param  array $args
+ * @return string
+ */
+function my_theme_image( $id = 0, $args = array() ) {
+	// Check for Auto Cloudinary plugin.
+	if ( function_exists( 'cloudinary_url' ) ) {
+		$image_url = cloudinary_url( $id, $args );
+	} else {
+		// Plugin does not exist, maybe it's a development environment?
+		// Let's use Fly Dynamic Image Resizer instead!
+		$image_src = fly_get_attachment_image_src( $id, array( $args['transform']['width'], $args['transform']['height'] ), true );
+		$image_url = $image_src[0];
+	}
+
+	// Build custom SRCSET.
+	// Manipulate ALT and TITLE attributes.
+	
+	// Return the image.
+	return '<img src="' . $image_url . '" width="' . $args['transform']['width'] . ' height="' . $args['transform']['height'] . '" alt="">';
+}
+```
+
+The example above gives priority to this plugin for the sake of simplicity. It falls back to the [Fly Dynamic Image Resizer](https://wordpress.org/plugins/fly-dynamic-image-resizer/) plugin. You can come up with your own function which best suits your theme and long-term needs. You don't want to be stuck with `$args` which look like what this plugin offers.
+
+So if you want to switch between different image plugins or providers, you just need to make a change in this one function, instead of multiple places in your code.
