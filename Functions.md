@@ -94,3 +94,25 @@ https://www.yourwebsite.com/wp-content/uploads/2017/12/your-image.jpg
 ```
 https://res.cloudinary.com/cloud-name/images/w_300,h_200,c_fill,q_80,g_face/auto-mapping-folder/2017/12/your-image/dynamic-file-name.jpg
 ```
+
+&nbsp;
+
+---
+
+&nbsp;
+
+#### `cloudinary_update_content_images( $content )`
+
+This function is used to update all images entered in the WordPress (TinyMCE) editor in the admin to use Cloudinary URLs on the front-end. You can use this function too if you want to do the same for any custom fields you might have, or whatever you need it for.
+
+**Parameters**
+
+* **content** (string)(required) : The HTML content which contains images.
+
+**Return Value**
+
+Returns the exact same content, except with the image URLs changed to use Cloudinary.
+
+**Note**
+
+The content needs to have been entered from the TinyMCE editor in the admin. This is because this function looks for the class `wp-image-<id>` which is added in the admin. It will not work if it does not find any images which do not have this class.
