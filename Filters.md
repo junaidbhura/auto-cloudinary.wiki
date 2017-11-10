@@ -89,15 +89,15 @@ add_filter( 'cloudinary_content_images', function( $content_images ) {
 
 ---
 
-#### `cloudinary_content_url`
+#### `cloudinary_upload_url`
 
 Use this filter to change the URL path to your images folder.
 
 **Example:**
 
 ```php
-add_filter( 'cloudinary_content_url', function( $content_url ) {
-	return 'https://some-other-site.com/wp-content/';
+add_filter( 'cloudinary_upload_url', function( $content_url ) {
+	return 'https://some-other-site.com/wp-content/uploads';
 } );
 ```
 
@@ -146,22 +146,6 @@ add_filter( 'cloudinary_filter_wp_get_attachment_url', '__return_true' );
 
 // Off
 add_filter( 'cloudinary_filter_wp_get_attachment_url', '__return_false' );
-```
-
----
-
-#### `cloudinary_filter_wp_get_attachment_image_src`
-
-Use this to turn Cloudinary's `wp_get_attachment_image_src` filter on or off.
-
-**Examples:**
-
-```php
-// On
-add_filter( 'cloudinary_filter_wp_get_attachment_image_src', '__return_true' );
-
-// Off
-add_filter( 'cloudinary_filter_wp_get_attachment_image_src', '__return_false' );
 ```
 
 ---
