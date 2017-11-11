@@ -169,6 +169,21 @@ add_filter( 'cloudinary_filter_wp_calculate_image_srcset', '__return_false' );
 
 ---
 
+#### `cloudinary_image_srcset_transform`
+
+Filter the Cloudinary transform options for an SRCSET URL.
+
+**Examples:**
+
+```php
+add_filter( 'cloudinary_image_srcset_transform', function( $transform, $width, $original_url, $attachment_id ) {
+	$transform['file_name'] = 'dynamic-file-name';
+	return $transform;
+}, 10, 4 );
+```
+
+---
+
 #### `cloudinary_ignore`
 
 Use this filter to get more control over what you ignore. Do not use this unless you know what you are doing. You can use [cloudinary_ignore_start()](https://github.com/junaidbhura/auto-cloudinary/wiki/Functions#cloudinary_ignore_start) and [cloudinary_ignore_end()](https://github.com/junaidbhura/auto-cloudinary/wiki/Functions#cloudinary_ignore_end) instead.
