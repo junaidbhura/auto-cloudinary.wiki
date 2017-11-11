@@ -113,10 +113,10 @@ Use this filter to manipulate an image tag in content entered from the WP Admin,
 **Example:**
 
 ```php
-add_filter( 'cloudinary_content_image', function( $image_tag, $attachment_id, $src ) {
+add_filter( 'cloudinary_content_image', function( $image_tag, $attachment_id, $src, $width, $height ) {
 	str_replace( '<img', '<img data-custom="my-custom-image-' . $attachment_id, $image_tag );
 	return $image_tag;
-}, 10, 3 );
+}, 10, 5 );
 ```
 
 ---
