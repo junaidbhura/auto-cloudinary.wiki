@@ -153,6 +153,22 @@ add_filter( 'cloudinary_filter_wp_get_attachment_url', '__return_false' );
 
 ---
 
+#### `cloudinary_filter_image_downsize`
+
+Use this to turn Cloudinary's `image_downsize` filter on or off.
+
+**Examples:**
+
+```php
+// On
+add_filter( 'cloudinary_filter_image_downsize', '__return_true' );
+
+// Off
+add_filter( 'cloudinary_filter_image_downsize', '__return_false' );
+```
+
+---
+
 #### `cloudinary_filter_wp_calculate_image_srcset`
 
 Use this to turn Cloudinary's `wp_calculate_image_srcset` filter on or off.
