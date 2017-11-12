@@ -119,6 +119,20 @@ The content needs to have been entered from the TinyMCE editor in the admin. Thi
 
 &nbsp;
 
+----
+
+&nbsp;
+
+#### `cloudinary_get_original_url( $id )`
+
+Get the original URL of an image based on it's ID, without modifying it's URL.
+
+**Parameters**
+
+* **id** (integer)(required) : The attachment ID.
+
+&nbsp;
+
 ---
 
 &nbsp;
