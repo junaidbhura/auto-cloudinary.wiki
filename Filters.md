@@ -12,6 +12,21 @@ add_filter( 'cloudinary_url', function( $url, $identifier, $args ) {
 
 ---
 
+#### `cloudinary_default_args`
+
+Filter the default args that get used for all Cloudinary URLs.
+
+**Example:**
+
+```php
+add_filter( 'cloudinary_default_args', function( $args ) {
+	$args['transform']['crop'] = 'fill';
+	return $args;
+} );
+```
+
+---
+
 #### `cloudinary_args`
 
 Filter the Cloudinary args before it gets processed.
