@@ -123,20 +123,6 @@ The content needs to have been entered from the TinyMCE editor in the admin. Thi
 
 &nbsp;
 
-#### `cloudinary_get_original_url( $id )`
-
-Get the original URL of an image based on it's ID, without modifying it's URL.
-
-**Parameters**
-
-* **id** (integer)(required) : The attachment ID.
-
-&nbsp;
-
----
-
-&nbsp;
-
 #### `cloudinary_ignore_start()`
 
 Use this function if you want Cloudinary to ignore the automatic URL replacement following this line. This is typically followed by a `cloudinary_ignore_end()` at some point.
