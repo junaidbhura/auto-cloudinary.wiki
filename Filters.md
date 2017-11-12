@@ -5,9 +5,9 @@ Filter the Cloudinary URL.
 **Example:**
 
 ```php
-add_filter( 'cloudinary_url', function( $url ) {
+add_filter( 'cloudinary_url', function( $url, $identifier, $args ) {
 	return str_replace( 'https://', 'http://', $url );
-} );
+}, 10, 3 );
 ```
 
 ---
@@ -137,22 +137,6 @@ add_filter( 'cloudinary_filter_the_content', '__return_false' );
 
 ---
 
-#### `cloudinary_filter_wp_get_attachment_url`
-
-Use this to turn Cloudinary's `wp_get_attachment_url` filter on or off.
-
-**Examples:**
-
-```php
-// On
-add_filter( 'cloudinary_filter_wp_get_attachment_url', '__return_true' );
-
-// Off
-add_filter( 'cloudinary_filter_wp_get_attachment_url', '__return_false' );
-```
-
----
-
 #### `cloudinary_filter_image_downsize`
 
 Use this to turn Cloudinary's `image_downsize` filter on or off.
@@ -196,20 +180,4 @@ add_filter( 'cloudinary_image_srcset_transform', function( $transform, $width, $
 	$transform['file_name'] = 'dynamic-file-name';
 	return $transform;
 }, 10, 4 );
-```
-
----
-
-#### `cloudinary_ignore`
-
-Use this filter to get more control over what you ignore. Do not use this unless you know what you are doing. You can use [cloudinary_ignore_start()](https://github.com/junaidbhura/auto-cloudinary/wiki/Functions#cloudinary_ignore_start) and [cloudinary_ignore_end()](https://github.com/junaidbhura/auto-cloudinary/wiki/Functions#cloudinary_ignore_end) instead.
-
-**Examples:**
-
-```php
-// On
-add_filter( 'cloudinary_ignore', '__return_true' );
-
-// Off
-add_filter( 'cloudinary_ignore', '__return_false' );
 ```
