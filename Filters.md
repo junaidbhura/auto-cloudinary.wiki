@@ -12,6 +12,23 @@ add_filter( 'cloudinary_url', function( $url, $identifier, $args ) {
 
 ---
 
+#### `cloudinary_args`
+
+Filter the Cloudinary args before it gets processed.
+
+**Example:**
+
+```php
+add_filter( 'cloudinary_args', function( $args, $identifier ) {
+	if ( is_page_template( 'home-page.php' ) ) {
+		$args['file_name'] = 'custom-file-name';
+	}
+	return $args;
+}, 10, 2 );
+```
+
+---
+
 #### `cloudinary_user_capability`
 
 Filter the user capability needed to update the options in the WP admin. Defaults to `manage_options`.
