@@ -24,7 +24,7 @@ function my_theme_image_url( $id = 0, $args = array() ) {
 		$image_src = fly_get_attachment_image_src( $id, array( $args['transform']['width'], $args['transform']['height'] ), true );
 		$image_url = $image_src[0];
 	}
-return $image_url;
+	return $image_url;
 }
 
 /**
