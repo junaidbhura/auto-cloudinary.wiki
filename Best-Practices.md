@@ -8,13 +8,13 @@ So instead of using `cloudinary_url()` directly, you might want to use something
 
 ```php
 /**
- * Get an HTML image tag.
+ * Get a dynamic image URL.
  * 
  * @param  int   $id
  * @param  array $args
  * @return string
  */
-function my_theme_image( $id = 0, $args = array() ) {
+function my_theme_image_url( $id = 0, $args = array() ) {
 	// Check for Auto Cloudinary plugin.
 	if ( function_exists( 'cloudinary_url' ) ) {
 		$image_url = cloudinary_url( $id, $args );
@@ -24,12 +24,42 @@ function my_theme_image( $id = 0, $args = array() ) {
 		$image_src = fly_get_attachment_image_src( $id, array( $args['transform']['width'], $args['transform']['height'] ), true );
 		$image_url = $image_src[0];
 	}
+return $image_url;
+}
 
-	// Build custom SRCSET.
+/**
+ * Build an HTML image tag.
+ *
+ * @param  int   $id
+ * @param  array $args
+ * @return string
+ */
+function my_theme_image( $id, $args ) {
+	// Custom SRCSET.
+	$srcset = '';
+
+	// Check for Auto Cloudinary plugin.
+	if ( function_exists( 'cloudinary_url' ) ) {
+		$original_url = cloudinary_get_original_url( $id );
+		$sizes = array(
+			my_theme_image_url( $original_url, array(
+				'transform' => array(
+					'width' => 1000,
+				),
+			) ) . ' 1000 w',
+			my_theme_image_url( $original_url, array(
+				'transform' => array(
+					'width' => 500,
+				),
+			) ) . ' 500 w',
+		);
+		$srcset = ' srcset="' . implode( ', ', $sizes ) . '" sizes="(min-width: 1000px) 50vw, 100vw"';
+	}
+
 	// Manipulate ALT and TITLE attributes.
-	
+
 	// Return the image.
-	return '<img src="' . $image_url . '" width="' . $args['transform']['width'] . ' height="' . $args['transform']['height'] . '" alt="">';
+	return '<img src="' . my_theme_image_url( $id, $args ) . '" width="' . $args['transform']['width'] . ' height="' . $args['transform']['height'] . '"' . $srcset . ' alt="">';
 }
 ```
 
