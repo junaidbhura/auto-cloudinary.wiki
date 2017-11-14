@@ -12,6 +12,20 @@ add_filter( 'cloudinary_url', function( $url, $identifier, $args ) {
 
 ---
 
+#### `cloudinary_default_crop`
+
+Filter the default crop used for content images. This is `fill` by default.
+
+**Example:**
+
+```php
+add_filter( 'cloudinary_default_crop', function( $crop ) {
+	return 'crop';
+}, 10, 1 );
+```
+
+---
+
 #### `cloudinary_default_args`
 
 Filter the default args that get used for all Cloudinary URLs.
