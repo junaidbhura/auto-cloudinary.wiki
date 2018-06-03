@@ -26,6 +26,34 @@ add_filter( 'cloudinary_default_crop', function( $crop ) {
 
 ---
 
+#### `cloudinary_default_soft_crop`
+
+Filter the default crop used for content images which are "soft cropped". This inherits the value of `cloudinary_default_crop` by default.
+
+**Example:**
+
+```php
+add_filter( 'cloudinary_default_soft_crop, function() {
+	return 'fit';
+} );
+```
+
+---
+
+#### `cloudinary_default_hard_crop`
+
+Filter the default crop used for content images which are "hard cropped". This inherits the value of `cloudinary_default_crop` by default.
+
+**Example:**
+
+```php
+add_filter( 'cloudinary_default_hard_crop, function() {
+	return 'fit';
+} );
+```
+
+---
+
 #### `cloudinary_default_args`
 
 Filter the default args that get used for all Cloudinary URLs.
