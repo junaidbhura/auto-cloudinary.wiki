@@ -28,7 +28,7 @@ add_filter( 'cloudinary_default_crop', function( $crop ) {
 
 #### `cloudinary_default_soft_crop`
 
-Filter the default crop used for content images which are "soft cropped". This inherits the value of `cloudinary_default_crop` by default.
+Filter the default crop used for content images which are "soft cropped". This inherits the value of `cloudinary_default_crop`, and the default value is set in the WP admin.
 
 **Example:**
 
@@ -42,7 +42,7 @@ add_filter( 'cloudinary_default_soft_crop, function() {
 
 #### `cloudinary_default_hard_crop`
 
-Filter the default crop used for content images which are "hard cropped". This inherits the value of `cloudinary_default_crop` by default.
+Filter the default crop used for content images which are "hard cropped". This inherits the value of `cloudinary_default_crop`, and the default value is set in the WP admin.
 
 **Example:**
 
