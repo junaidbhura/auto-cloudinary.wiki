@@ -62,6 +62,7 @@ gravity
 prefix
 page
 video_sampling
+progressive (Supports: true, 'semi', 'steep', 'none')
 ```
 
 **Example**
