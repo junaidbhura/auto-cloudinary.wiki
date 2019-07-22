@@ -21,7 +21,7 @@ Navigate to **Tools → Cloudinary** in the WordPress Admin and enter the Cloud 
 Here is a breakdown of the options:
 
 1. **Cloud Name:** Your Cloudinary cloud name
-1. **Auto Mapping Folder:** Your Cloudinary auto mapping URL prefix
+1. **Auto Mapping Folder:** Your Cloudinary auto mapping folder
 1. **Default Hard Crop:** The default Cloudinary crop for images set to "hard crop"
 1. **Default Soft Crop:** The default Cloudinary crop for images set to "soft crop
 1. **URLs:** If you want to use [multiple Cloudinary CDN subdomains](https://cloudinary.com/blog/reduce_site_load_time_with_multiple_cdn_sub_domains), or if your Cloudinary plan lets you use your own custom CNAME, enter each of them here - one per line
