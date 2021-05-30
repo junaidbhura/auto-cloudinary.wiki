@@ -8,11 +8,11 @@ So instead of using `cloudinary_url()` directly, you might want to use something
 function my_theme_image_url( $id = 0, $args = array() ) {
 	// Check for Auto Cloudinary plugin.
 	if ( function_exists( 'cloudinary_url' ) ) {
-		$image_url = cloudinary_url( $id, $args );
+		return cloudinary_url( $id, $args );
 	} else {
 		// Auto Cloudinary plugin not active, fall back to the original image's URL.
 		// Replace this with whatever suits your needs.
-		$image_url = wp_get_attachment_url( $id );
+		return wp_get_attachment_url( $id );
 	}
 }
 ```
